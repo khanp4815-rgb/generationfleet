@@ -183,7 +183,24 @@ button{border:0;border-radius:12px;padding:13px;font-size:15px;font-weight:700;c
 <div class="hdr2"><div><label>Genset</label><input id="hOgr" type="text" placeholder="e.g. OGR-417" autocomplete="off"></div><div><label>Location</label><input id="hLoc" type="text" placeholder="e.g. Site / Plant name" autocomplete="off"></div></div>
 </header>
 <div class="who noprint"><span id="whoTxt"></span><select id="engSel"></select><button class="secondary sm" onclick="doLogout()">Logout</button></div>
-<nav class="tabs noprint"><button id="tbR" class="on" onclick="showTab('R')">Daily Report</button><button id="tbL" onclick="showTab('L')">15 Days</button><button id="tbN" onclick="showTab('N')">Monthly Report</button><button id="tbM" onclick="showTab('M')">Maintenance</button><button id="tbT" onclick="showTab('T')">Stoppage</button><button id="tbS" onclick="showTab('S')">⟳ Sync</button><button id="tbG" onclick="showTab('G')" hidden>Manager</button><button id="tbA" onclick="showTab('A')" hidden>Admin</button></nav>
+<style>
+nav.tabs{gap:2px}
+nav.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:60px;padding:6px 8px 5px;border-radius:10px;font-size:11.5px;font-weight:600;line-height:1.1;background:transparent;color:#4d6a70;border:1px solid transparent;box-shadow:none}
+nav.tabs button[hidden]{display:none}
+nav.tabs button svg{width:26px;height:26px}
+nav.tabs button.on{background:#e6f3f0;border-color:#cfe6e1;color:#0f5a52;box-shadow:none}
+</style>
+<style>
+.fhead{margin:14px 0 6px;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.4px}
+.fold{display:flex;justify-content:space-between;align-items:center;width:100%;margin:0 0 8px;padding:12px 14px;background:#e6f3f0;border:1px solid #cfe6e1;border-radius:10px;color:#0f5a52;font-size:15px;font-weight:700}
+.fold small{font-weight:600;color:#4d6a70;font-size:12px}
+#fOv{position:fixed;inset:0;z-index:9999;background:#0007;display:flex;align-items:flex-end;justify-content:center}
+#fOv .fbox{background:#fff;width:100%;max-width:560px;max-height:80vh;border-radius:16px 16px 0 0;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom,0px)}
+#fOv .fh{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line);font-size:16px}
+#fOv .fh button{width:auto;margin:0;padding:6px 12px;background:#e8eeed;color:#17444b}
+#fOv .fl{overflow-y:auto;padding:4px 16px 12px}
+</style>
+<nav class="tabs noprint"><button id="tbR" class="on" onclick="showTab('R')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h8.5L19 7v13a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V4A1.5 1.5 0 0 1 6 2.5z" fill="#fff" stroke="#8fa3ad" stroke-width="1.2"/><path d="M14.5 2.5V7H19z" fill="#cfd9df" stroke="#8fa3ad" stroke-width="1" stroke-linejoin="round"/><path d="M8 11h8M8 14h8M8 17h5" stroke="#4a90d9" stroke-width="1.5" stroke-linecap="round"/></svg><span>Daily</span></button><button id="tbL" onclick="showTab('L')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2.5" fill="#fff" stroke="#c9d3d8" stroke-width="1"/><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5V10H3z" fill="#d9453d"/><rect x="7" y="2" width="2" height="4" rx="1" fill="#8a2a25"/><rect x="15" y="2" width="2" height="4" rx="1" fill="#8a2a25"/><text x="12" y="19" text-anchor="middle" font-size="9" font-weight="800" fill="#263238" font-family="Arial,sans-serif">15</text></svg><span>15 Days</span></button><button id="tbN" onclick="showTab('N')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2.5" fill="#fff" stroke="#c9d3d8" stroke-width="1"/><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5V9H3z" fill="#3b82c4"/><rect x="7" y="2" width="2" height="4" rx="1" fill="#1f4e79"/><rect x="15" y="2" width="2" height="4" rx="1" fill="#1f4e79"/><g fill="#6fb3e8"><rect x="5.5" y="11" width="3" height="2.4" rx=".5"/><rect x="10.5" y="11" width="3" height="2.4" rx=".5"/><rect x="15.5" y="11" width="3" height="2.4" rx=".5"/><rect x="5.5" y="15" width="3" height="2.4" rx=".5"/><rect x="10.5" y="15" width="3" height="2.4" rx=".5"/><rect x="15.5" y="15" width="3" height="2.4" rx=".5" fill="#f2a33a"/></g></svg><span>Monthly</span></button><button id="tbM" onclick="showTab('M')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 5.8a4.3 4.3 0 0 0-5.6 5.4l-5.4 5.4a2.1 2.1 0 0 0 3 3l5.4-5.4a4.3 4.3 0 0 0 5.4-5.6l-2.6 2.6-2.3-.6-.6-2.3z" fill="#e0523f" stroke="#a63628" stroke-width="1" stroke-linejoin="round"/><circle cx="5.9" cy="18" r="1" fill="#fff"/></svg><span>Maint.</span></button><button id="tbT" onclick="showTab('T')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="10" y="1.8" width="4" height="2.4" rx=".8" fill="#6b7c85"/><circle cx="12" cy="13.5" r="8" fill="#e3eaee" stroke="#6b7c85" stroke-width="1.6"/><circle cx="12" cy="13.5" r="5.8" fill="#fff"/><path d="M12 13.5V9.6" stroke="#e0523f" stroke-width="1.6" stroke-linecap="round"/><path d="M12 13.5l2.6 1.6" stroke="#37474f" stroke-width="1.6" stroke-linecap="round"/><path d="M18.4 6.2l1.4-1.4" stroke="#6b7c85" stroke-width="1.8" stroke-linecap="round"/></svg><span>Stoppage</span></button><button id="tbS" onclick="showTab('S')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.5L4 8.5" fill="none" stroke="#2e9e6b" stroke-width="2.2" stroke-linecap="round"/><path d="M3.5 3.5v6h6z" fill="#2e9e6b"/><path d="M4 13a8 8 0 0 0 14.3 4.5l1.7-2" fill="none" stroke="#3b82c4" stroke-width="2.2" stroke-linecap="round"/><path d="M20.5 20.5v-6h-6z" fill="#3b82c4"/></svg><span>Sync</span></button><button id="tbG" onclick="showTab('G')" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2" fill="#3b82c4"/><rect x="13" y="3" width="8" height="8" rx="2" fill="#f2a33a"/><rect x="3" y="13" width="8" height="8" rx="2" fill="#2e9e6b"/><rect x="13" y="13" width="8" height="8" rx="2" fill="#8e5bc4"/></svg><span>Manager</span></button><button id="tbA" onclick="showTab('A')" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l1.6 2.3 2.7-.7.8 2.7 2.7.9-.7 2.7 2.2 1.8-1.6 2.3.4 2.8-2.7.9-.9 2.6-2.8-.4L12 21.5l-1.7-2.1-2.8.4-.9-2.6-2.7-.9.4-2.8L2.7 11.5 4.9 9.7l-.7-2.7 2.7-.9.8-2.7 2.7.7z" fill="#1fa7a8" stroke="#13797a" stroke-width="1" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.4" fill="#fff"/></svg><span>Admin</span></button></nav>
 <div id="loginBox" class="lgbox"><div class="lgcard"><h1 style="font-size:22px;margin:0 0 4px;color:#15515a">Plant Fleet</h1><p class="note" style="margin:0 0 10px">Apni ID aur password se login karo</p>
 <label>ID</label><input id="lgId" type="text" autocapitalize="none" autocomplete="username"><label style="margin-top:8px">Password</label><input id="lgPw" type="password" autocomplete="current-password">
 <button class="primary" style="width:100%;margin-top:14px" onclick="doLogin()">Login</button><p id="lgMsg" class="bad" style="min-height:20px;margin:8px 0 0"></p>
@@ -461,8 +478,25 @@ button{border:0;border-radius:12px;padding:13px;font-size:15px;font-weight:700;c
     <div id="scReasonList" class="rslist" hidden></div>
     <input type="text" id="scReasonText" placeholder="Enter reason" style="display:none;margin-top:8px" autocomplete="off">
 
+    <label style="margin-top:12px">Stoppage kis me jayegi (15 Days)</label>
+    <div class="seg" id="scCatSeg">
+      <button type="button" id="scCatAuto" class="on" onclick="SC.setCat('')">Auto</button>
+      <button type="button" id="scCatCust" onclick="SC.setCat('c')">Customer</button>
+      <button type="button" id="scCatGen" onclick="SC.setCat('g')">Generator</button>
+    </div>
+
+    <div id="scManualWrap" style="display:none">
+      <div class="kwbox">
+        <div class="kwh">STOPPAGE (HH:MM)</div>
+        <div class="kwh2"><span>(CUSTOMER)</span><span>(GENERATOR)</span></div>
+        <div class="kwin"><input type="text" id="scMc" inputmode="numeric" maxlength="5" placeholder="HH:MM" autocomplete="off"><input type="text" id="scMg" inputmode="numeric" maxlength="5" placeholder="HH:MM" autocomplete="off"></div>
+      </div>
+      <div class="kwnote">Sirf 15 Days report me jayega, message me nahi</div>
+    </div>
+
     <div class="totalbox"><small id="scGrandLbl">Total Stoppage (Today)</small><span id="scGrand">0 hr 0 min</span></div>
-    <button class="b-add" onclick="SC.addEntry()">Add to Total</button>
+    <button class="b-add" id="scAddBtn" onclick="SC.addEntry()">Add to Total</button>
+    <button class="b-clear" id="scCancelEdit" style="display:none" onclick="SC.cancelEdit()">Cancel Edit</button>
   </div>
 
   <div class="card">
@@ -598,8 +632,23 @@ else{d.genPrev='33712900';d.runPrev='64642';d.startPrev='462';d.oilPrev='62';}
 fill(d);}
 function openDate(date){if(reports[date]&&!reports[date]._del)fill(reports[date]);else fresh(date);renderOld();if(typeof MT!=='undefined'&&MT&&MT.sync)MT.sync();}
 function saveReport(){let d=collect();if(!d.date){alert('Please select a date first.');return;}d._u=Date.now();reports[d.date]=d;localStorage.setItem(K('dprReports'),JSON.stringify(reports));renderOld();alert('Report saved for '+d.date+'.');if(typeof syncNow==='function')syncNow(true);}
-function renderOld(){let ks=Object.keys(reports).filter(k=>!reports[k]._del).sort().reverse();$('oldList').innerHTML=ks.length?ks.map(k=>{let r=reports[k],g=(parseFloat(r.genNow)||0)-(parseFloat(r.genPrev)||0);return `<div class="old"><span>${k} — ${fmt(g,0)} kWh</span><div><button class="secondary" onclick="pick('${k}')">Open / Edit</button><button class="secondary" onclick="del('${k}')">Delete</button></div></div>`}).join(''):'<p class="note">No reports saved yet.</p>';}
-function pick(k){$('date').value=k;openDate(k);window.scrollTo(0,0);}
+let FOLD='';
+const MNAMES=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const mLabel=m=>MNAMES[+m.slice(5,7)-1]+(m.slice(0,4)===String(new Date().getFullYear())?'':' '+m.slice(0,4));
+function rowHtml(k){let r=reports[k],g=(parseFloat(r.genNow)||0)-(parseFloat(r.genPrev)||0);return `<div class="old"><span>${k} — ${fmt(g,0)} kWh</span><div><button class="secondary" onclick="pick('${k}')">Open / Edit</button><button class="secondary" onclick="del('${k}')">Delete</button></div></div>`}
+function renderOld(){let ks=Object.keys(reports).filter(k=>!reports[k]._del).sort().reverse(),cm=today().slice(0,7),cur=[],fo={};
+ ks.forEach(k=>{const m=k.slice(0,7);if(/^\d{4}-\d{2}$/.test(m)&&m<cm)(fo[m]=fo[m]||[]).push(k);else cur.push(k)});
+ let h=cur.map(rowHtml).join('');const fm=Object.keys(fo).sort().reverse();
+ if(fm.length)h+='<div class="fhead">Completed months</div>'+fm.map(m=>`<button type="button" class="fold" onclick="openFolder('${m}')"><span>${mLabel(m)}</span><small>${fo[m].length} reports &rsaquo;</small></button>`).join('');
+ $('oldList').innerHTML=h||'<p class="note">No reports saved yet.</p>';
+ if(FOLD)drawFolder();}
+function drawFolder(){let ov=$('fOv');const ks=Object.keys(reports).filter(k=>!reports[k]._del&&k.slice(0,7)===FOLD).sort().reverse();
+ if(!ks.length){closeFolder();return}
+ if(!ov){ov=document.createElement('div');ov.id='fOv';ov.onclick=e=>{if(e.target===ov)closeFolder()};document.body.appendChild(ov)}
+ ov.innerHTML=`<div class="fbox"><div class="fh"><b>${mLabel(FOLD)} (${ks.length})</b><button type="button" onclick="closeFolder()">&#10005;</button></div><div class="fl">${ks.map(rowHtml).join('')}</div></div>`}
+function openFolder(m){FOLD=m;drawFolder()}
+function closeFolder(){FOLD='';const o=$('fOv');if(o)o.remove()}
+function pick(k){closeFolder();$('date').value=k;openDate(k);window.scrollTo(0,0);}
 function del(k){if(!confirm('Delete the report for '+k+'?'))return;reports[k]={_del:1,_u:Date.now()};localStorage.setItem(K('dprReports'),JSON.stringify(reports));renderOld();}
 function resetReport(){if(!confirm('Clear the current report?'))return;let dt=$('date').value||today();fresh(dt);}
 // ---- File save / download (APK WebView me bhi chale) ----
@@ -1120,7 +1169,27 @@ function copyMsg() {
 
 function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 
-var pendingCat = '';
+var pendingCat = '', manCat = '', editIdx = -1;
+function setCat(c) {
+  manCat = c || '';
+  document.getElementById('scCatAuto').className = manCat === '' ? 'on' : '';
+  document.getElementById('scCatCust').className = manCat === 'c' ? 'on' : '';
+  document.getElementById('scCatGen').className = manCat === 'g' ? 'on' : '';
+}
+function resetEditUI() {
+  editIdx = -1;
+  document.getElementById('scAddBtn').textContent = 'Add to Total';
+  document.getElementById('scCancelEdit').style.display = 'none';
+}
+function clearForm() {
+  ['scStop', 'scStart', 'scRh', 'scMwh', 'scMin', 'scMax', 'scReasonText', 'scMc', 'scMg'].forEach(function (id) { document.getElementById(id).value = ''; });
+  document.getElementById('scReason').value = '';
+  if (window.scReasonSync) scReasonSync();
+  document.getElementById('scReasonText').style.display = 'none';
+  document.getElementById('scManualWrap').style.display = 'none';
+  setCat('');
+}
+function cancelEdit() { resetEditUI(); clearForm(); setMode('Stop'); toast('Edit cancel'); }
 function askCat(cb) {
   var old = document.getElementById('scCatSheet'); if (old) old.remove();
   var w = document.createElement('div'); w.id = 'scCatSheet';
@@ -1139,8 +1208,11 @@ function addEntry() {
   var startOnly = (d === null && !stopV && /^([01]\d|2[0-3]):[0-5]\d$/.test(startV));
   if (d === null && !startOnly) { toast('Please enter the Stop and Start time (HH:MM).'); return; }
   if (startOnly) d = 0;
-  if (!startOnly && document.getElementById('scReason').value === '__other__' && getReason() && !pendingCat) { askCat(function (c) { pendingCat = c; addEntry(); }); return; }
-  entries.push({
+  var isOther = document.getElementById('scReason').value === '__other__';
+  var mcV = isOther ? document.getElementById('scMc').value.trim() : '', mgV = isOther ? document.getElementById('scMg').value.trim() : '';
+  if ((mcV && toMins(mcV) === null) || (mgV && toMins(mgV) === null)) { toast('Customer/Generator stoppage HH:MM me likhein.'); return; }
+  if (!startOnly && isOther && getReason() && !pendingCat && !manCat && !mcV && !mgV) { askCat(function (c) { pendingCat = c; addEntry(); }); return; }
+  var ent = {
     stop: document.getElementById('scStop').value,
     start: document.getElementById('scStart').value,
     rh: document.getElementById('scRh').value.trim(),
@@ -1150,25 +1222,48 @@ function addEntry() {
     reason: getReason(),
     mode: startOnly ? 'Start' : stopMode,
     mins: d,
-    cat: (document.getElementById('scReason').value === '__other__') ? pendingCat : '',
+    cat: (mcV || mgV) ? '' : (manCat || (isOther ? pendingCat : '')),
     date: entryDate()
-  });
+  };
+  if (mcV || mgV) { ent.mc = mcV; ent.mg = mgV; }
+  if (editIdx >= 0 && editIdx < entries.length) entries[editIdx] = ent; else entries.push(ent);
   pendingCat = '';
-  var ready = msgFrom(entries[entries.length - 1]);
+  var ready = msgFrom(ent);
   save();
-  document.getElementById('scStop').value = '';
-  document.getElementById('scStart').value = '';
-  document.getElementById('scRh').value = '';
-  document.getElementById('scMwh').value = '';
-  document.getElementById('scMin').value = '';
-  document.getElementById('scMax').value = '';
-  document.getElementById('scReason').value = '';
-  if (window.scReasonSync) scReasonSync();
-  document.getElementById('scReasonText').value = '';
-  document.getElementById('scReasonText').style.display = 'none';
+  resetEditUI();
+  clearForm();
   render();
   setMode('Stop');
   document.getElementById('scMsg').value = ready;
+}
+
+function edit(i) {
+  var e = entries[i]; if (!e) return;
+  closeList();
+  editIdx = i; pendingCat = '';
+  var m = /^(\d{1,2})-(\d{1,2})-(\d{4})$/.exec(normDate(e.date));
+  if (m) { document.getElementById('scDate').value = m[3] + '-' + m[2] + '-' + m[1]; dateAuto = false; }
+  setMode(e.mode === 'Tripped' ? 'Tripped' : 'Stop');
+  document.getElementById('scStop').value = e.stop || '';
+  document.getElementById('scStart').value = e.start || '';
+  document.getElementById('scRh').value = e.rh || '';
+  document.getElementById('scMwh').value = e.mwh || '';
+  document.getElementById('scMin').value = e.kmin || '';
+  document.getElementById('scMax').value = e.kmax || '';
+  var sel = document.getElementById('scReason'), has = false;
+  for (var j = 0; j < sel.options.length; j++) { if (sel.options[j].value && sel.options[j].value !== '__other__' && sel.options[j].value === e.reason) has = true; }
+  sel.value = has ? e.reason : (e.reason ? '__other__' : '');
+  sel.dispatchEvent(new Event('change'));
+  if (!has && e.reason) document.getElementById('scReasonText').value = e.reason;
+  if (window.scReasonSync) scReasonSync();
+  document.getElementById('scMc').value = e.mc || '';
+  document.getElementById('scMg').value = e.mg || '';
+  setCat(e.cat || '');
+  document.getElementById('scAddBtn').textContent = 'Update Entry';
+  document.getElementById('scCancelEdit').style.display = 'block';
+  calc(); render();
+  window.scrollTo(0, 0);
+  toast('Entry edit ho rahi hai - Update Entry dabayein');
 }
 
 function showMsg(i) {
@@ -1180,6 +1275,7 @@ function showMsg(i) {
 }
 
 function del(i) {
+  if (editIdx === i) { resetEditUI(); clearForm(); } else if (editIdx > i) editIdx--;
   entries.splice(i, 1);
   save();
   render();
@@ -1189,6 +1285,7 @@ function clearAll() {
   if (!entries.length) { toast('The list is already empty.'); return; }
   ask('Delete all entries?', function () {
     entries = [];
+    resetEditUI();
     save();
     render();
   });
@@ -1223,8 +1320,10 @@ function render() {
         (e.mwh ? '<div>MWH: ' + esc(e.mwh) + '</div>' : '') +
         (e.reason ? '<div>Reason: ' + esc(e.reason) + '</div>' : '') +
         (e.cat ? '<div>Category: ' + (e.cat === 'c' ? 'Customer' : 'Generator') + '</div>' : '') +
+        ((e.mc || e.mg) ? '<div>Customer: ' + esc(e.mc || '00:00') + ' &nbsp; Generator: ' + esc(e.mg || '00:00') + '</div>' : '') +
         (e.mode === 'Start' ? '' : '<div class="d">' + fmt(e.mins) + '</div>') +
         '<div class="acts"><button class="a1" onclick="SC.showMsg(' + i + ')">Message</button>' +
+        '<button class="a1" style="background:#c77d12" onclick="SC.edit(' + i + ')">Edit</button>' +
         '<button class="a2" onclick="SC.del(' + i + ')">Delete</button></div></div>';
     });
     html += '</div>';
@@ -1252,7 +1351,12 @@ document.getElementById('scReason').addEventListener('change', calc);
 document.getElementById('scDate').addEventListener('input', function () { dateAuto = false; render(); calc(); });
 document.getElementById('scDate').addEventListener('change', function () { dateAuto = !this.value; refreshDate(); render(); calc(); });
 refreshDate();
+['scMc', 'scMg'].forEach(function (id) {
+  document.getElementById(id).addEventListener('input', function () { autoFormat(this); });
+});
 document.getElementById('scReason').addEventListener('change', function () {
+  document.getElementById('scManualWrap').style.display = this.value === '__other__' ? 'block' : 'none';
+  if (this.value !== '__other__') { document.getElementById('scMc').value = ''; document.getElementById('scMg').value = ''; }
   var t = document.getElementById('scReasonText');
   if (this.value === '__other__') { t.style.display = 'block'; t.focus(); }
   else { t.style.display = 'none'; t.value = ''; }
@@ -1346,10 +1450,10 @@ calc();
 
 function exportXls() {
   if (!entries.length) { toast('Please add an entry first.'); return; }
-  var rows = [['Genset Stoppage Report'], ['Genset', document.getElementById('hOgr').value.trim()], ['Location', document.getElementById('hLoc').value.trim()], ['Date', todayStr()], [], ['Date', 'Type', 'Stop Time', 'Start Time', 'Duration (HH:MM)', 'Minutes', 'RH', 'MWH', 'Reason']], tot = 0;
+  var rows = [['Genset Stoppage Report'], ['Genset', document.getElementById('hOgr').value.trim()], ['Location', document.getElementById('hLoc').value.trim()], ['Date', todayStr()], [], ['Date', 'Type', 'Stop Time', 'Start Time', 'Duration (HH:MM)', 'Minutes', 'RH', 'MWH', 'Reason', 'Customer (HH:MM)', 'Generator (HH:MM)']], tot = 0;
   entries.forEach(function (e) {
     tot += e.mins;
-    rows.push([e.date || '', e.mode === 'Tripped' ? 'Tripped' : (e.mode === 'Start' ? 'Genset Start' : 'Stop'), e.stop, e.start, pad2(Math.floor(e.mins / 60)) + ':' + pad2(e.mins % 60), e.mins, e.rh || '', e.mwh || '', e.reason || '']);
+    rows.push([e.date || '', e.mode === 'Tripped' ? 'Tripped' : (e.mode === 'Start' ? 'Genset Start' : 'Stop'), e.stop, e.start, pad2(Math.floor(e.mins / 60)) + ':' + pad2(e.mins % 60), e.mins, e.rh || '', e.mwh || '', e.reason || '', e.mc || '', e.mg || '']);
   });
   rows.push([], ['Total Stoppage', '', '', '', pad2(Math.floor(tot / 60)) + ':' + pad2(tot % 60), tot]);
   var dt = {}; entries.forEach(function (e) { var k = normDate(e.date); dt[k] = (dt[k] || 0) + e.mins; });
@@ -1357,7 +1461,7 @@ function exportXls() {
   Object.keys(dt).sort(function (a, b) { return dayKey(a) - dayKey(b); }).forEach(function (k) { rows.push([k, '', '', '', pad2(Math.floor(dt[k] / 60)) + ':' + pad2(dt[k] % 60), dt[k]]); });
   csvDl('Stoppage_' + todayStr() + '.csv', rows);
 }
-window.SC = {getData: getData, setData: setData, toggleDay: toggleDay, openList: openList, closeList: closeList, refresh: refresh, refreshDate: refreshDate, clearDate: clearDate, scTab: scTab, setMode: setMode, copyMsg: copyMsg, addEntry: addEntry, clearAll: clearAll, boxNo: boxNo, boxYes: boxYes, addTimeRow: addTimeRow, calcTime: calcTime, showMsg: showMsg, del: del, toggleOp: toggleOp, pickOp: pickOp, rmTimeRow: rmTimeRow, exportXls: exportXls};
+window.SC = {getData: getData, setData: setData, toggleDay: toggleDay, openList: openList, closeList: closeList, refresh: refresh, refreshDate: refreshDate, clearDate: clearDate, scTab: scTab, setMode: setMode, copyMsg: copyMsg, addEntry: addEntry, edit: edit, cancelEdit: cancelEdit, setCat: setCat, clearAll: clearAll, boxNo: boxNo, boxYes: boxYes, addTimeRow: addTimeRow, calcTime: calcTime, showMsg: showMsg, del: del, toggleOp: toggleOp, pickOp: pickOp, rmTimeRow: rmTimeRow, exportXls: exportXls};
 })();
 
 (function(){['hOgr','hLoc'].forEach(function(id){var e=document.getElementById(id),k=K('hdr_'+id);try{e.value=localStorage.getItem(k)||''}catch(x){}e.addEventListener('input',function(){try{localStorage.setItem(k,e.value)}catch(x){}})})})();
@@ -1628,7 +1732,7 @@ function genFromStop(m){const x=/^(\d{4})-(\d{2})$/.exec(m);if(!x)return{};const
      let k='S'+fmtT(q.a);seen[k]=(seen[k]||0)+1;if(seen[k]>1)k+='#'+seen[k];
      let mins=Number(e.mins);if(!Number.isFinite(mins))mins=(q.b-q.a+1440)%1440;
      const crossing=(j===g.length-1&&q.b<q.a);
-     const r={ts:crossing?'':fmtT(q.b),te:fmtT(q.a),ss:rh,se,ms:mw,me,k};r.rm=String(e.reason||'').trim();r.lo=cleanNum(e.kmin);r.hi=cleanNum(e.kmax);if(e.cat==='c'||(e.cat!=='g'&&isCust(e.reason)))r.sc=hhmm(mins);else r.sg=hhmm(mins);
+     const r={ts:crossing?'':fmtT(q.b),te:fmtT(q.a),ss:rh,se,ms:mw,me,k};r.rm=String(e.reason||'').trim();r.lo=cleanNum(e.kmin);r.hi=cleanNum(e.kmax);if(e.mc||e.mg){if(hmMin(e.mc))r.sc=hhmm(hmMin(e.mc));if(hmMin(e.mg))r.sg=hhmm(hmMin(e.mg))}else if(e.cat==='c'||(e.cat!=='g'&&isCust(e.reason)))r.sc=hhmm(mins);else r.sg=hhmm(mins);
      push(d,r);rh=se;mw=me;
      if(crossing){carry={dk:nextDk(d),t:fmtT(q.b)};cur=null}else cur=fmtT(q.b)});
     if(cur!==null)push(d,endRow(d,cur,'END'));
