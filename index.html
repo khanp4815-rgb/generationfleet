@@ -191,6 +191,41 @@ nav.tabs button svg{width:26px;height:26px}
 nav.tabs button.on{background:#e6f3f0;border-color:#cfe6e1;color:#0f5a52;box-shadow:none}
 </style>
 <style>
+.msc-meter{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0;box-shadow:0 3px 12px #18323808}.msc-meter small{display:block;font-size:11px;font-weight:700;letter-spacing:.5px;color:#60767b}.msc-meter .mb{font-size:32px;font-weight:800;color:#b87400;margin:4px 0 8px}.msc-meter .mb span{font-size:14px;color:#17444b;font-weight:700;margin-left:4px}.msc-meter .md{display:inline-flex;align-items:center;gap:6px;background:#f3f9f7;border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:13px;color:#17444b}
+.msc-sum{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.msc-sum>div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 4px;text-align:center}
+.msc-sum b{display:block;font-size:20px;color:#17444b}.msc-sum small{font-size:11px;color:#60767b;font-weight:600}
+.msc-sum .ok b{color:#1d7a55}.msc-sum .warn b{color:#b87400}.msc-sum .bad b{color:#c62828}
+.msc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;margin:0 0 12px;box-shadow:0 1px 4px #0001}
+.msc.bad{border-color:#f2b8b8}.msc.warn{border-color:#f0d9a0}
+.msc-top{display:flex;gap:12px;align-items:flex-start}
+.msc-ic{flex:none;width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center}
+.msc-ic svg{width:26px;height:26px}
+.msc-tt{flex:1;min-width:0}
+.msc-nm{font-size:17px;font-weight:700;color:#17343a;line-height:1.2}
+.msc-tg{display:inline-flex;align-items:center;gap:6px;width:auto;margin:6px 0 0;padding:5px 10px;border:1px solid #d6e3e0;border-radius:10px;background:#f6faf9;color:#17444b;font-size:13px}
+.msc-tg svg:first-child{color:#d98a00}
+.msc-st{flex:none;font-size:11px;font-weight:700;letter-spacing:.3px;padding:5px 10px;border-radius:999px;border:1px solid #cfe6e1;background:#e6f4ee;color:#1d7a55;text-align:center}
+.msc-st.bad{background:#fdeaea;border-color:#f2b8b8;color:#c62828}.msc-st.warn{background:#fff4dc;border-color:#f0d9a0;color:#a86a00}.msc-st:not(.ok):not(.bad):not(.warn){background:#eef2f3;border-color:#d6dfe1;color:#60767b}
+.msc-ds{margin:10px 0 0;font-size:14px;color:#60767b}
+.msc-box{margin-top:12px;background:#f6faf9;border:1px solid #dbe8e5;border-radius:14px;padding:12px}
+.msc-box small,.msc-info small{display:block;font-size:10.5px;letter-spacing:.4px;color:#60767b;font-weight:600}
+.msc-r1{display:flex;justify-content:space-between;gap:10px}
+.msc-big{font-size:34px;font-weight:800;color:#e09100;line-height:1.1;margin-top:6px}.msc-big.bad{color:#c62828}
+.msc-big span{font-size:13px;font-weight:600;color:#17444b}
+.msc-rt{text-align:right}.msc-tx{margin-top:8px;font-weight:700;color:#17343a;font-size:14px}.msc-nd{font-size:12px;color:#60767b;margin-top:2px}
+.msc-bar{height:10px;border-radius:99px;background:#dfe8e6;margin:12px 0 6px;overflow:hidden}
+.msc-bar i{display:block;height:100%;border-radius:99px;background:#18b27a}.msc-bar i.warn{background:#e6a100}.msc-bar i.bad{background:#e53958}
+.msc-lb{display:flex;justify-content:space-between;gap:6px;font-size:11.5px;color:#60767b}
+.msc-lb .ok{color:#1d7a55;font-weight:600}.msc-lb .warn{color:#a86a00;font-weight:600}.msc-lb .bad{color:#c62828;font-weight:700}
+.msc-info{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.msc-info b{display:block;font-size:14px;color:#17343a;margin-top:2px}.msc-info b.am{color:#b87400}
+.msc-nt{margin-top:10px;background:#f6faf9;border-radius:10px;padding:10px 12px;font-style:italic;color:#60767b;font-size:14px}
+.msc-ft{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.msc-sb{display:inline-flex;align-items:center;gap:6px;width:auto;margin:0;padding:8px 6px;background:transparent;color:#b87400;font-size:13px;font-weight:600}
+.msc-ub{display:inline-flex;align-items:center;gap:6px;width:auto;margin:0;padding:10px 14px;background:#fff4dc;border:1px solid #f0d9a0;color:#8a5a00;border-radius:12px;font-size:14px;font-weight:700}
+</style>
+<style>
 .fhead{margin:14px 0 6px;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.4px}
 .fold{display:flex;justify-content:space-between;align-items:center;width:100%;margin:0 0 8px;padding:12px 14px;background:#e6f3f0;border:1px solid #cfe6e1;border-radius:10px;color:#0f5a52;font-size:15px;font-weight:700}
 .fold small{font-weight:600;color:#4d6a70;font-size:12px}
@@ -415,6 +450,13 @@ nav.tabs button.on{background:#e6f3f0;border-color:#cfe6e1;color:#0f5a52;box-sha
 <div class="grid" style="margin-top:8px"><div><label>Previous hours</label><input id="mf_p" type="number" step="any" inputmode="decimal"></div><div><label>Present hours</label><input id="mf_r" type="number" step="any" inputmode="decimal"></div></div>
 <label style="margin-top:8px">Note (kuch bhi likho)</label><textarea id="mf_n"></textarea>
 <div class="mbtns"><button class="mx" id="mf_x" onclick="MT.delRec(this)">Delete</button><button class="secondary" onclick="MT.closeM()">Cancel</button><button class="primary" onclick="MT.saveM()">Save</button></div></div></div>
+<div class="mmodal" id="mSv" hidden><div class="mbox"><h2 id="sv_title" style="margin:0 0 8px;font-size:16px;color:#15515a">Service</h2>
+<div id="w_name"><label>Service item ka naam</label><input id="sv_name" type="text" placeholder="e.g. Oil change"></div>
+<div id="w_tgt" style="margin-top:8px"><label>Target HR (interval)</label><input id="sv_tgt" type="number" step="any" inputmode="decimal" placeholder="e.g. 2500"></div>
+<div id="w_desc" style="margin-top:8px"><label>Description</label><input id="sv_desc" type="text" placeholder="Kya kaam hai (optional)"></div>
+<div id="w_hr" style="margin-top:8px"><div class="grid"><div><label>Service done at (HR)</label><input id="sv_hr" type="number" step="any" inputmode="decimal"></div><div><label>Date</label><input id="sv_date" type="date"></div></div></div>
+<div id="w_note" style="margin-top:8px"><label>Note</label><textarea id="sv_note" placeholder="e.g. Oil changed by ORM team"></textarea></div>
+<div class="mbtns"><button class="secondary" onclick="MT.closeSv()">Cancel</button><button class="primary" onclick="MT.saveSv()">Save</button></div></div></div>
 </main>
 <main id="syncMain" hidden>
 <div class="section" id="syncSec"><h2>Online Sync</h2><button class="primary" style="width:100%" onclick="syncNow()">⟳ Sync Now</button><p class="note" id="sStat">Abhi sync nahi hua.</p><p class="note">Entry se pehle Sync karo, entry ke baad Save karo (Save par auto sync hota hai). Ek hi din ki report do log alag bharenge to jis ne baad me Save kiya uska data rahega.</p></div>
@@ -546,7 +588,7 @@ nav.tabs button.on{background:#e6f3f0;border-color:#cfe6e1;color:#0f5a52;box-sha
 <div class="grid" style="margin-top:8px"><div><label>Password (6+)</label><input id="auP" type="text"></div><div><label>Role</label><select id="auR"><option value="operator">Operator</option><option value="manager">Manager (sab dekhe)</option></select></div></div>
 <label style="margin-top:8px">Kaun se engines (operator ke liye)</label><div id="adNewEng"></div><button class="primary" style="width:100%;margin-top:10px" onclick="adCreate()">User banao</button><p class="note" id="auMsg"></p></div>
 </main>
-<script>const APP_VERSION='2026.12.02.1'; // Har update par ye badlo (jaise 2026.11.10.1) taake sab phones auto update ho jayen</script>
+<script>const APP_VERSION='2026.12.02.4'; // Har update par ye badlo (jaise 2026.11.10.1) taake sab phones auto update ho jayen</script>
 <script>
 const FB_URL='https://dgm-fleet-default-rtdb.firebaseio.com',FB_KEY='AIzaSyDwuLu6B-eIFsusBZ-yWrJFCJUx58VkiLg';
 const NOLOGIN=false; // login/admin system ON hai. Band karne ke liye false ki jagah true likho
@@ -827,7 +869,7 @@ ids.forEach(id=>$(id).addEventListener('input',calc));
 $('date').addEventListener('change',()=>openDate($('date').value||today()));
 $('date').value=today();openDate($('date').value);
 
-function showTab(t){$('repMain').hidden=t!=='R';$('rlMain').hidden=t!=='L';document.body.classList.toggle('rlTab',t==='L');$('mtMain').hidden=t!=='M';$('syncMain').hidden=t!=='S';$('mgMain').hidden=t!=='G';$('adMain').hidden=t!=='A';$('scMain').hidden=t!=='T';$('moMain').hidden=t!=='N';if(t==='N'){MON.syncNames();MON.refresh();MON.calc()}['R','L','M','S','G','A','T','N'].forEach(x=>$('tb'+x).classList.toggle('on',x===t));window.scrollTo(0,0);if(t==='G')mgRefresh();if(t==='L')RL.sync();if(t==='R')syncStops();if(t==='T')SC.refresh();if(t==='A')adLoad();}
+function showTab(t){if(t==='M'&&typeof MT!=='undefined'&&MT.sync)setTimeout(MT.sync,0);$('repMain').hidden=t!=='R';$('rlMain').hidden=t!=='L';document.body.classList.toggle('rlTab',t==='L');$('mtMain').hidden=t!=='M';$('syncMain').hidden=t!=='S';$('mgMain').hidden=t!=='G';$('adMain').hidden=t!=='A';$('scMain').hidden=t!=='T';$('moMain').hidden=t!=='N';if(t==='N'){MON.syncNames();MON.refresh();MON.calc()}['R','L','M','S','G','A','T','N'].forEach(x=>$('tb'+x).classList.toggle('on',x===t));window.scrollTo(0,0);if(t==='G')mgRefresh();if(t==='L')RL.sync();if(t==='R')syncStops();if(t==='T')SC.refresh();if(t==='A')adLoad();}
 var MT=(()=>{
 const KEY=K('dprMaint');
 const mk=()=>({name:'OGR-417',rh:'',recs:[],groups:[{name:'Oil Sample',pts:[1,2,3].map(i=>({n:'Point '+i,prev:'',add:''}))},{name:'Greasing',pts:[1,2,3].map(i=>({n:'Point '+i,prev:'',add:''}))}]});
@@ -835,7 +877,10 @@ function norm(j){if(!j||typeof j!=='object')return null;if(!j.groups&&j.sp){j.gr
  if(!Array.isArray(j.groups))return null;if(!Array.isArray(j.recs))j.recs=[];return j}
 let S=null,edit=null;try{S=norm(JSON.parse(localStorage.getItem(KEY)));}catch(e){}if(!S)S=mk();
 const save=k=>{if(!k)S._u=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const rh=()=>$('runNow').value;
+function rhi(){let v=null,d=($('date')&&$('date').value)||'';const x0=$('runNow').value;if(x0!==''&&!isNaN(+x0))v=+x0;
+ try{Object.keys(reports).forEach(k=>{const r=reports[k];if(!r||r._del)return;const x=r.runNow;if(x===''||x==null||isNaN(+x))return;if(v==null||+x>v){v=+x;d=k}})}catch(e){}
+ return{v,d}}
+const rh=()=>{const i=rhi();return i.v==null?'':String(i.v)};
 const esc=v=>String(v==null?'':v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const nv=v=>(v===''||v==null||isNaN(+v))?null:+v,f1=n=>Math.round(n*10)/10;
 function st(p){const a=nv(p.prev),b=nv(p.add),h=nv(rh());if(a==null||b==null)return{due:null,t:'—',c:''};const due=f1(a+b);if(h==null)return{due,t:'Due at '+due+' h',c:''};const r=f1(due-h);
@@ -843,16 +888,66 @@ function st(p){const a=nv(p.prev),b=nv(p.add),h=nv(rh());if(a==null||b==null)ret
 const row=(l,v,c)=>`<div class="mr"><span>${esc(l)}</span><b class="${c||''}">${esc(v)}</b></div>`;
 function items(){const o=[];S.groups.forEach(g=>g.pts.forEach(p=>o.push({cat:g.name,n:p.n,s:st(p)})));return o}
 const sec=(t,b)=>`<div class="section"><h2>${esc(t)}</h2>${b}</div>`;
-function renderOv(){let h=sec('Overview',row('Genset',S.name||'-')+row('Running Hours',rh()===''?'-':rh()+' h'));
- h+=sec('Maintenance Records',S.recs.length?S.recs.map(r=>row(r.t+(r.d?' ('+r.d+')':''),(r.prev||'-')+' → '+(r.pres||'-')+' h')).join(''):row('No records','-'));
- S.groups.forEach(g=>{h+=sec('Set Points: '+g.name,g.pts.length?g.pts.map(p=>{const s=st(p);return row(p.n,s.due==null?'—':'Due '+s.due+' h | '+s.t,s.c)}).join(''):row('No points','-'))});
- const al=items().filter(i=>i.s.c==='bad'||i.s.c==='warn');
- h+=sec('Due Alerts',al.length?al.map(i=>`<div class="mal ${i.s.c==='warn'?'w':''}"><b>${esc(i.cat)}: ${esc(i.n)}</b><br>${esc(i.s.t)}</div>`).join(''):row('No alerts','OK','ok'));
- h+='<button class="primary" style="width:100%;margin-bottom:8px" onclick="MT.xls()">Download Maintenance Excel</button><button class="secondary" style="width:100%" onclick="MT.pdf()">Download Maintenance PDF</button>';
+const nf=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:1});
+const MON3=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const dShow=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||'');return m?m[3]+' '+MON3[+m[2]-1]+' '+m[1]:(d||'—')};
+const IW='<path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3.5 17.3a2 2 0 0 0 2.8 2.8l5.8-5.8a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>';
+function ico(n){const s=String(n||'').toLowerCase();let c='#0f8a80',bg='#e0f4f2',d=IW;
+ if(/sample/.test(s)){c='#2f7fc1';bg='#e3f0fb';d='<rect x="9" y="3" width="6" height="18" rx="3"/><path d="M9 10h6"/>'}
+ else if(/oil\s*change|oil\s*chng/.test(s)){c='#1f9a6b';bg='#e2f5ee';d='<path d="M8 4c2 3 4 5 4 7.5a4 4 0 0 1-8 0C4 9 6 7 8 4z"/><path d="M16 11c1.6 2.2 3 3.6 3 5.5a3 3 0 0 1-6 0c0-1.5 1.3-3 3-5.5z"/>'}
+ else if(/filter/.test(s)){const air=/air|mat/.test(s);c=air?'#1a8fb5':'#7a54d1';bg=air?'#e0f3f8':'#ede7fa';d='<path d="M3 4h18l-7 8.5V19l-4 2v-8.5z"/>'}
+ else if(/batter/.test(s)){c=/backup/.test(s)?'#d98a00':'#d6455d';bg=/backup/.test(s)?'#fff3d6':'#fde8ec'}
+ else if(/tappet|adj|valve/.test(s)){c='#1a74c4';bg='#e3effb';d='<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/>'}
+ else if(/greas|bearing/.test(s)){c='#d98a00';bg='#fff3d6';d='<path d="M20 11a8 8 0 0 0-14.3-4.5L4 8.5"/><path d="M4 4v4.5h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.5l1.7-2"/><path d="M20 20v-4.5h-4.5"/>'}
+ return '<div class="msc-ic" style="background:'+bg+';color:'+c+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg></div>'}
+const TGI='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>';
+const PEN='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>';
+function card(gi,i){const g=S.groups[gi],p=g.pts[i],a=nv(p.prev),t=nv(p.add),h=nv(rh());
+ const el=(a!=null&&h!=null)?Math.max(0,f1(h-a)):null;let c='',lab='NOT SET',rem=null;
+ if(a!=null&&t!=null&&t>0&&h!=null){rem=f1(t-el);c=rem<0?'bad':(rem<=50?'warn':'ok');lab=c==='bad'?'SERVICE OVERDUE':(c==='warn'?'DUE SOON':'NORMAL')}
+ const pct=(t&&el!=null)?Math.min(100,Math.max(el>0?3:0,el/t*100)):0;
+ const mid=rem==null?(h==null?'Current running hours bharo':'Last service HR / target set karo'):(rem>=0?nf(rem)+' HR Remaining until Target':'+'+nf(-rem)+' HR Past Target');
+ return `<div class="msc ${c}">
+ <div class="msc-top">${ico(p.n)}<div class="msc-tt"><div class="msc-nm">${esc(p.n)}</div><button type="button" class="msc-tg" onclick="MT.openSv('target',${gi},${i})">${TGI}<span>Target: <b>${t==null?'—':nf(t)} HR</b></span>${PEN}</button></div><span class="msc-st ${c}">${lab}</span></div>
+ ${p.ds?`<div class="msc-ds">${esc(p.ds)}</div>`:''}
+ <div class="msc-box"><div class="msc-r1"><div><small>HOURS SINCE LAST SERVICE (COUNTER)</small><div class="msc-big ${c}">${el==null?'—':'+'+nf(el)}<span> HR Elapsed</span></div></div>
+ <div class="msc-rt"><small>CURRENT - LAST DONE</small><div class="msc-tx">Target: ${t==null?'—':nf(t)} HR</div><div class="msc-nd">Next Due: ${(a!=null&&t!=null)?nf(f1(a+t)):'—'} HR</div></div></div>
+ <div class="msc-bar"><i class="${c}" style="width:${pct}%"></i></div>
+ <div class="msc-lb"><span>0 HR</span><span class="${c}">${esc(mid)}</span><span>${t==null?'—':nf(t)} HR</span></div></div>
+ <div class="msc-info"><div><small>LAST SERVICE HR</small><b>${a==null?'—':nf(a)} HR</b></div><div><small>TARGET INTERVAL</small><b class="am">${t==null?'—':nf(t)} HR</b></div><div><small>LAST SERVICE DATE</small><b>${esc(dShow(p.d))}</b></div></div>
+ ${p.nt?`<div class="msc-nt">"${esc(p.nt)}"</div>`:''}
+ <div class="msc-ft"><button type="button" class="msc-sb" onclick="MT.openSv('target',${gi},${i})">${TGI}<span>Set Target HR</span></button><button type="button" class="msc-ub" onclick="MT.openSv('service',${gi},${i})">${PEN}<span>Update Service HR</span></button></div></div>`}
+function renderOv(){const all=[];S.groups.forEach((g,gi)=>g.pts.forEach((p,i)=>all.push({gi,i,s:st(p)})));
+ const cnt=k=>all.filter(x=>x.s.c===k).length;
+ const ri=rhi(),cur=ri.v,dv=ri.d;
+ let h=`<div class="msc-meter"><small>CURRENT METER (RUNNING HOURS)</small><div class="mb">${cur==null?'—':nf(cur)}<span>HR</span></div><div class="md"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Last Meter Update: ${esc(dShow(dv))}</div></div><div class="msc-sum"><div><b>${all.length}</b><small>Items</small></div><div class="ok"><b>${cnt('ok')}</b><small>Normal</small></div><div class="warn"><b>${cnt('warn')}</b><small>Due soon</small></div><div class="bad"><b>${cnt('bad')}</b><small>Overdue</small></div></div>`;
+ h+=all.length?all.map(x=>card(x.gi,x.i)).join(''):'<div class="section"><p class="note">Abhi koi service item nahi. Neeche “+ Add Service Item” ya “Standard list add karo” dabao.</p></div>';
+ h+='<button class="primary" style="width:100%;margin-bottom:8px" onclick="MT.openSv(\'new\')">+ Add Service Item</button><button class="secondary" style="width:100%;margin-bottom:8px" onclick="MT.addStd()">Standard list add karo</button>';
+ h+='<button class="secondary" style="width:100%;margin-bottom:8px" onclick="MT.xls()">Download Maintenance Excel</button><button class="secondary" style="width:100%" onclick="MT.pdf()">Download Maintenance PDF</button>';
  $('mOv').innerHTML=h}
+let sv=null;
+function openSv(mode,gi,i){sv={mode,gi,i};const p=gi!=null?S.groups[gi].pts[i]:{};const sh=(id,on)=>{$(id).hidden=!on};
+ $('sv_title').textContent=mode==='new'?'New Service Item':(mode==='target'?'Set Target HR':'Update Service HR')+(p.n?' — '+p.n:'');
+ sh('w_name',mode==='new');sh('w_tgt',mode!=='service');sh('w_desc',mode==='new');sh('w_hr',mode!=='target');sh('w_note',mode!=='target');
+ $('sv_name').value='';$('sv_tgt').value=p.add||'';$('sv_desc').value='';$('sv_hr').value=mode==='service'?(rh()||''):'';$('sv_date').value=mode==='service'?today():'';$('sv_note').value=mode==='service'?(p.nt||''):'';
+ $('mSv').hidden=false}
+function closeSv(){$('mSv').hidden=true;sv=null}
+function saveSv(){if(!sv)return;const m=sv.mode;let p;
+ if(m==='new'){const n=$('sv_name').value.trim();if(!n){alert('Naam likho');return}let g=S.groups.find(x=>x.name==='Service Items');if(!g){g={name:'Service Items',pts:[]};S.groups.push(g)}
+  p={n,prev:'',add:'',ds:$('sv_desc').value.trim(),d:'',nt:''};g.pts.push(p)}
+ else p=S.groups[sv.gi].pts[sv.i];
+ if(m!=='service'){const t=nv($('sv_tgt').value);if(t==null||t<=0){if(m==='target'||$('sv_tgt').value!==''){alert('Target HR sahi likho');return}}p.add=t==null?'':String(t)}
+ if(m!=='target'){const hr=nv($('sv_hr').value);if(m==='service'&&hr==null){alert('Service HR likho');return}
+  if(hr!=null){p.prev=String(hr);p.d=$('sv_date').value||today()}if(m==='service')p.nt=$('sv_note').value.trim()}
+ save();closeSv();renderOv();renderSp()}
+function addStd(){const L=[['Oil Sample Draw',1000,'Periodic laboratory oil sample collection for wear metals, oxidation, nitration, TBN, and viscosity analysis.'],['Oil change',2500,'engine oil change'],['Oil filter replacement',6000,'engine Oil filter replacement'],['Air Filter Replacement',4000,'air filter replacement, mat filter replacement'],['Starting Batteries replacement',8000,'Starting battery replacement'],['Backup Batteries replacement',16000,'Replacement of backup battery'],['Tappet Adj. Maintenance',3300,'Inlet and exhaust valve lash / clearance inspection and adjustment across all cylinder heads per OEM'],['Alternator Bearing Greasing',1300,'Drive end & non-drive end alternator bearing grease replenishment.']];
+ let g=S.groups.find(x=>x.name==='Service Items');if(!g){g={name:'Service Items',pts:[]};S.groups.push(g)}
+ const have=new Set();S.groups.forEach(x=>x.pts.forEach(p=>have.add(String(p.n).toLowerCase())));let n=0;
+ L.forEach(([a,t,d])=>{if(have.has(a.toLowerCase()))return;g.pts.push({n:a,prev:'',add:String(t),ds:d,d:'',nt:''});n++});
+ save();renderOv();renderSp();alert(n?n+' items add ho gaye. Ab har item par “Update Service HR” dabao.':'Standard items pehle se maujood hain.')}
 function renderMt(){$('mList').innerHTML=S.recs.length?S.recs.map(r=>{const d=nv(r.pres)!=null&&nv(r.prev)!=null?' ('+f1(r.pres-r.prev)+' h run)':'';return`<div class="mc mrec" onclick="MT.openM(${r.id})"><div><b>${esc(r.t)}</b><br><small>${esc(r.d)} | ${esc(r.prev||'-')} → ${esc(r.pres||'-')} h${d}</small>${r.n?'<br><small>'+esc(r.n)+'</small>':''}</div><span>›</span></div>`}).join(''):'<p class="note">Abhi koi record nahi. “+ Add” dabao.</p>'}
 function renderSp(){$('mSp').innerHTML=S.groups.map((g,gi)=>`<div class="section"><div style="display:flex;gap:8px;align-items:center;margin-bottom:10px"><input id="mG${gi}" type="text" value="${esc(g.name)}" placeholder="Activity name" style="font-weight:700;color:#15515a;background:#f3f9f7" oninput="MT.gName(${gi},this.value)"><button class="primary sm" style="white-space:nowrap" onclick="MT.newGroup(${gi})">+ New Activity</button></div>`+g.pts.map((p,i)=>{const s=st(p);return`<div class="mc"><label>Name</label><input id="mN${gi}_${i}" type="text" value="${esc(p.n)}" oninput="MT.spIn(${gi},${i},'n',this.value)">
-<div class="grid" style="margin-top:8px"><div><label>Previous hours</label><input type="number" step="any" inputmode="decimal" value="${esc(p.prev)}" oninput="MT.spIn(${gi},${i},'prev',this.value)"></div><div><label>Added hours</label><input type="number" step="any" inputmode="decimal" value="${esc(p.add)}" oninput="MT.spIn(${gi},${i},'add',this.value)"></div></div>
+<div class="grid" style="margin-top:8px"><div><label>Previous hours</label><input type="number" step="any" inputmode="decimal" value="${esc(p.prev)}" oninput="MT.spIn(${gi},${i},'prev',this.value)"></div><div><label>Previous date</label><input type="date" value="${esc(p.d)}" oninput="MT.spIn(${gi},${i},'d',this.value)" onchange="MT.spIn(${gi},${i},'d',this.value)"></div></div><div class="grid" style="margin-top:8px"><div><label>Added hours</label><input type="number" step="any" inputmode="decimal" value="${esc(p.add)}" oninput="MT.spIn(${gi},${i},'add',this.value)"></div></div>
 <div class="mr" style="margin:10px 0 8px"><span>Due</span><b id="mD${gi}_${i}" class="${s.c}">${s.due==null?'—':s.due+' h | '+s.t}</b></div><div style="display:flex;gap:8px"><button class="mx sm" onclick="MT.delSp(${gi},${i},this)">Remove</button><button class="primary sm" onclick="MT.addSp(${gi},${i})">+ Add</button></div></div>`}).join('')+`<div style="display:flex;gap:8px"><button class="secondary sm" onclick="MT.addSp(${gi})">+ Add Point</button><button class="mx sm" onclick="MT.delGroup(${gi},this)">Remove this activity</button></div></div>`).join('')}
 function spIn(gi,i,k,v){S.groups[gi].pts[i][k]=v;save();if(k!=='n'){const s=st(S.groups[gi].pts[i]),e=$('mD'+gi+'_'+i);e.className=s.c;e.textContent=s.due==null?'—':s.due+' h | '+s.t}renderOv()}
 function gName(gi,v){S.groups[gi].name=v;save();renderOv()}
@@ -893,7 +988,7 @@ function sync(){$('mRh').value=rh();renderOv();renderSp()}
 $('runNow').addEventListener('input',sync);
 document.querySelectorAll('.subs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.subs button').forEach(x=>x.classList.toggle('on',x===b));['mOv','mRec','mSp'].forEach(t=>$(t).hidden=t!==b.dataset.m)});
 init();
-return{sync,openM,closeM,saveM,delRec,addSp,delSp,spIn,gName,newGroup,delGroup,pdf,xls,get:()=>S,set:j=>{const n=norm(j);if(!n)return;S=n;save(true);init()}};
+return{sync,openSv,closeSv,saveSv,addStd,openM,closeM,saveM,delRec,addSp,delSp,spIn,gName,newGroup,delGroup,pdf,xls,get:()=>S,set:j=>{const n=norm(j);if(!n)return;S=n;save(true);init()}};
 })();
 
 
