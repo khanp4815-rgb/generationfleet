@@ -188,6 +188,11 @@ nav.tabs{gap:2px}
 nav.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:60px;padding:6px 8px 5px;border-radius:10px;font-size:11.5px;font-weight:600;line-height:1.1;background:transparent;color:#4d6a70;border:1px solid transparent;box-shadow:none}
 nav.tabs button[hidden]{display:none}
 nav.tabs button svg{width:26px;height:26px}
+nav.tabs button{position:relative}
+nav.tabs button.alert{background:#fde8e8;border-color:#f5c2c0;color:#b3261e}
+nav.tabs button.alert.on{background:#fbd5d3;border-color:#f0a7a3}
+nav.tabs .nbadge{position:absolute;top:1px;right:4px;min-width:12px;height:12px;padding:0 3px;border-radius:6px;background:#d92d20;color:#fff;font-size:8px;font-weight:800;line-height:12px;text-align:center;border:1.5px solid #fff;box-sizing:content-box;animation:nbp 1.6s ease-in-out infinite}
+@keyframes nbp{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
 nav.tabs button.on{background:#e6f3f0;border-color:#cfe6e1;color:#0f5a52;box-shadow:none}
 </style>
 <style>
@@ -588,7 +593,7 @@ nav.tabs button.on{background:#e6f3f0;border-color:#cfe6e1;color:#0f5a52;box-sha
 <div class="grid" style="margin-top:8px"><div><label>Password (6+)</label><input id="auP" type="text"></div><div><label>Role</label><select id="auR"><option value="operator">Operator</option><option value="manager">Manager (sab dekhe)</option></select></div></div>
 <label style="margin-top:8px">Kaun se engines (operator ke liye)</label><div id="adNewEng"></div><button class="primary" style="width:100%;margin-top:10px" onclick="adCreate()">User banao</button><p class="note" id="auMsg"></p></div>
 </main>
-<script>const APP_VERSION='2026.12.02.4'; // Har update par ye badlo (jaise 2026.11.10.1) taake sab phones auto update ho jayen</script>
+<script>const APP_VERSION='2026.12.02.7'; // Har update par ye badlo (jaise 2026.11.10.1) taake sab phones auto update ho jayen</script>
 <script>
 const FB_URL='https://dgm-fleet-default-rtdb.firebaseio.com',FB_KEY='AIzaSyDwuLu6B-eIFsusBZ-yWrJFCJUx58VkiLg';
 const NOLOGIN=false; // login/admin system ON hai. Band karne ke liye false ki jagah true likho
@@ -917,7 +922,11 @@ function card(gi,i){const g=S.groups[gi],p=g.pts[i],a=nv(p.prev),t=nv(p.add),h=n
  <div class="msc-info"><div><small>LAST SERVICE HR</small><b>${a==null?'—':nf(a)} HR</b></div><div><small>TARGET INTERVAL</small><b class="am">${t==null?'—':nf(t)} HR</b></div><div><small>LAST SERVICE DATE</small><b>${esc(dShow(p.d))}</b></div></div>
  ${p.nt?`<div class="msc-nt">"${esc(p.nt)}"</div>`:''}
  <div class="msc-ft"><button type="button" class="msc-sb" onclick="MT.openSv('target',${gi},${i})">${TGI}<span>Set Target HR</span></button><button type="button" class="msc-ub" onclick="MT.openSv('service',${gi},${i})">${PEN}<span>Update Service HR</span></button></div></div>`}
-function renderOv(){const all=[];S.groups.forEach((g,gi)=>g.pts.forEach((p,i)=>all.push({gi,i,s:st(p)})));
+function badge(){try{let n=0;S.groups.forEach(g=>g.pts.forEach(p=>{if(st(p).c==='bad')n++}));const b=$('tbM');if(!b)return;let e=b.querySelector('.nbadge');
+ if(n>0){if(!e){e=document.createElement('b');e.className='nbadge';b.appendChild(e)}e.textContent=n>99?'99+':n;b.classList.add('alert');b.title=n+' maintenance overdue'}
+ else{if(e)e.remove();b.classList.remove('alert');b.title=''}}catch(e){}}
+setInterval(badge,3000);setTimeout(badge,500);
+function renderOv(){badge();const all=[];S.groups.forEach((g,gi)=>g.pts.forEach((p,i)=>all.push({gi,i,s:st(p)})));
  const cnt=k=>all.filter(x=>x.s.c===k).length;
  const ri=rhi(),cur=ri.v,dv=ri.d;
  let h=`<div class="msc-meter"><small>CURRENT METER (RUNNING HOURS)</small><div class="mb">${cur==null?'—':nf(cur)}<span>HR</span></div><div class="md"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Last Meter Update: ${esc(dShow(dv))}</div></div><div class="msc-sum"><div><b>${all.length}</b><small>Items</small></div><div class="ok"><b>${cnt('ok')}</b><small>Normal</small></div><div class="warn"><b>${cnt('warn')}</b><small>Due soon</small></div><div class="bad"><b>${cnt('bad')}</b><small>Overdue</small></div></div>`;
