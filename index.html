@@ -259,6 +259,29 @@ nav.tabs button.on{background:#e6f3f0;border-color:#cfe6e1;color:#0f5a52;box-sha
 .at-cp{display:inline-block;margin-top:8px;padding:6px 10px;border-radius:8px;font-family:monospace;font-size:13px;background:#e6f6ee;color:#1c8f5a;border:1px solid #bfe3cf}.at-cp.neg{background:#fdecec;color:#c0262d;border-color:#f3b9b9}
 .at-mg{display:flex;gap:6px;margin-top:8px}.at-mg button{width:auto;margin:0;padding:6px 10px;font-size:13px}
 </style>
+<style>
+.at-tabs{display:flex;gap:8px;margin:12px 0 4px}.at-tabs button{flex:1;width:auto;margin:0;padding:11px 8px;border-radius:12px;background:#fff;border:1px solid var(--line);color:var(--muted);font-weight:700;font-size:14px}
+.at-tabs button.on{background:#f5a623;border-color:#f5a623;color:#3b2a00}
+.rg-box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
+.rg-box .r{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.rg-box input[type=month]{width:auto;margin:0;padding:6px 10px}
+.rg-pill{display:inline-block;background:#fff6e0;border:1px solid #f0dca6;color:#7a5200;border-radius:999px;padding:7px 14px;font-weight:700;font-size:14px;margin-top:10px}
+.rg-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.rg-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px}.rg-card small{display:block;font-size:11px;font-weight:700;letter-spacing:.4px;color:var(--muted)}.rg-card b{font-size:28px;color:var(--ink)}
+.rg-card.p b{color:#1c8f5a}.rg-card.h b{color:#c77d12}.rg-card.a b{color:#d03a4a}.rg-card em{font-style:normal;font-size:16px;font-weight:700;color:#60767b;margin-left:4px}
+.rg-lg{font-size:13px;color:var(--muted);line-height:2;margin:4px 2px 10px}.rg-lg b{font-weight:800}
+.rg-w{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:16px}
+.rg-t{border-collapse:separate;border-spacing:0;min-width:100%}
+.rg-t th,.rg-t td{padding:7px 4px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+.rg-t th{font-size:12px;color:var(--muted);background:#f6faf9;position:sticky;top:0}.rg-t th.tdy{color:#c77d12;font-weight:800}
+.rg-t .rg-n{position:sticky;left:0;z-index:2;background:#fff;text-align:left;min-width:150px;padding:8px 10px;border-right:1px solid var(--line);box-shadow:3px 0 6px #1832380d}
+.rg-t th.rg-n{background:#f6faf9;z-index:3}.rg-n b{display:block;font-size:14px;color:var(--ink)}.rg-n small{color:var(--muted);font-size:12px}
+.rg-c{display:inline-block;min-width:34px;padding:6px 4px;border-radius:8px;font-size:12px;font-weight:800;border:1px solid transparent}
+.rg-c.e{background:#f3f6f6;color:#a9b8bc;border-color:#e3eaea}.rg-c.P{background:#e6f6ee;color:#1c8f5a;border-color:#bfe3cf}.rg-c.ED{background:#dff5f4;color:#0f8f8a;border-color:#a8dedb}
+.rg-c.A{background:#fdecec;color:#c0262d;border-color:#f3b9b9}.rg-c.HD{background:#fff1d6;color:#a86400;border-color:#f0d49a}.rg-c.L{background:#e4f2fc;color:#1a78b8;border-color:#b5d9f0}.rg-c.OFF{background:#eceff1;color:#5d6d73;border-color:#d3dade}
+.rg-sum th{font-size:12px;font-weight:800}.rg-sum td.sn{font-size:18px;font-weight:700;padding:10px 8px}.sn.ed{color:#0f8f8a}.sn.a{color:#d03a4a}.sn.hd{color:#c77d12}.sn.l{color:#1a78b8}.sn.d{color:var(--ink);font-family:monospace;border-left:1px solid var(--line);font-weight:800}
+.rg-sum .rg-n{position:static;box-shadow:none}
+.rg-s{font-weight:800;font-size:13px;padding:0 8px}.rg-s.p{color:#1c8f5a}.rg-s.l{color:#1a78b8}.rg-s.a{color:#c0262d}
+</style>
 <nav class="tabs noprint"><button id="tbR" class="on" onclick="showTab('R')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h8.5L19 7v13a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V4A1.5 1.5 0 0 1 6 2.5z" fill="#fff" stroke="#8fa3ad" stroke-width="1.2"/><path d="M14.5 2.5V7H19z" fill="#cfd9df" stroke="#8fa3ad" stroke-width="1" stroke-linejoin="round"/><path d="M8 11h8M8 14h8M8 17h5" stroke="#4a90d9" stroke-width="1.5" stroke-linecap="round"/></svg><span>Daily</span></button><button id="tbL" onclick="showTab('L')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2.5" fill="#fff" stroke="#c9d3d8" stroke-width="1"/><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5V10H3z" fill="#d9453d"/><rect x="7" y="2" width="2" height="4" rx="1" fill="#8a2a25"/><rect x="15" y="2" width="2" height="4" rx="1" fill="#8a2a25"/><text x="12" y="19" text-anchor="middle" font-size="9" font-weight="800" fill="#263238" font-family="Arial,sans-serif">15</text></svg><span>15 Days</span></button><button id="tbN" onclick="showTab('N')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2.5" fill="#fff" stroke="#c9d3d8" stroke-width="1"/><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5V9H3z" fill="#3b82c4"/><rect x="7" y="2" width="2" height="4" rx="1" fill="#1f4e79"/><rect x="15" y="2" width="2" height="4" rx="1" fill="#1f4e79"/><g fill="#6fb3e8"><rect x="5.5" y="11" width="3" height="2.4" rx=".5"/><rect x="10.5" y="11" width="3" height="2.4" rx=".5"/><rect x="15.5" y="11" width="3" height="2.4" rx=".5"/><rect x="5.5" y="15" width="3" height="2.4" rx=".5"/><rect x="10.5" y="15" width="3" height="2.4" rx=".5"/><rect x="15.5" y="15" width="3" height="2.4" rx=".5" fill="#f2a33a"/></g></svg><span>Monthly</span></button><button id="tbM" onclick="showTab('M')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 5.8a4.3 4.3 0 0 0-5.6 5.4l-5.4 5.4a2.1 2.1 0 0 0 3 3l5.4-5.4a4.3 4.3 0 0 0 5.4-5.6l-2.6 2.6-2.3-.6-.6-2.3z" fill="#e0523f" stroke="#a63628" stroke-width="1" stroke-linejoin="round"/><circle cx="5.9" cy="18" r="1" fill="#fff"/></svg><span>Maint.</span></button><button id="tbT" onclick="showTab('T')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="10" y="1.8" width="4" height="2.4" rx=".8" fill="#6b7c85"/><circle cx="12" cy="13.5" r="8" fill="#e3eaee" stroke="#6b7c85" stroke-width="1.6"/><circle cx="12" cy="13.5" r="5.8" fill="#fff"/><path d="M12 13.5V9.6" stroke="#e0523f" stroke-width="1.6" stroke-linecap="round"/><path d="M12 13.5l2.6 1.6" stroke="#37474f" stroke-width="1.6" stroke-linecap="round"/><path d="M18.4 6.2l1.4-1.4" stroke="#6b7c85" stroke-width="1.8" stroke-linecap="round"/></svg><span>Stoppage</span></button><button id="tbD" onclick="showTab('D')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.4" fill="#3b82c4"/><path d="M2.5 19.5a6.5 6.5 0 0 1 13 0z" fill="#3b82c4"/><circle cx="17" cy="9.5" r="2.7" fill="#8fc1ea"/><path d="M14.5 14.2a5.4 5.4 0 0 1 7 5.3h-4.6" fill="#8fc1ea"/><circle cx="18.5" cy="18" r="4.2" fill="#2e9e6b"/><path d="M16.5 18l1.4 1.4 2.4-2.6" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Attendance</span></button><button id="tbS" onclick="showTab('S')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.5L4 8.5" fill="none" stroke="#2e9e6b" stroke-width="2.2" stroke-linecap="round"/><path d="M3.5 3.5v6h6z" fill="#2e9e6b"/><path d="M4 13a8 8 0 0 0 14.3 4.5l1.7-2" fill="none" stroke="#3b82c4" stroke-width="2.2" stroke-linecap="round"/><path d="M20.5 20.5v-6h-6z" fill="#3b82c4"/></svg><span>Sync</span></button><button id="tbG" onclick="showTab('G')" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2" fill="#3b82c4"/><rect x="13" y="3" width="8" height="8" rx="2" fill="#f2a33a"/><rect x="3" y="13" width="8" height="8" rx="2" fill="#2e9e6b"/><rect x="13" y="13" width="8" height="8" rx="2" fill="#8e5bc4"/></svg><span>Manager</span></button><button id="tbA" onclick="showTab('A')" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l1.6 2.3 2.7-.7.8 2.7 2.7.9-.7 2.7 2.2 1.8-1.6 2.3.4 2.8-2.7.9-.9 2.6-2.8-.4L12 21.5l-1.7-2.1-2.8.4-.9-2.6-2.7-.9.4-2.8L2.7 11.5 4.9 9.7l-.7-2.7 2.7-.9.8-2.7 2.7.7z" fill="#1fa7a8" stroke="#13797a" stroke-width="1" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.4" fill="#fff"/></svg><span>Admin</span></button></nav>
 <div id="loginBox" class="lgbox"><div class="lgcard"><h1 style="font-size:22px;margin:0 0 4px;color:#15515a">Plant Fleet</h1><p class="note" style="margin:0 0 10px">Apni ID aur password se login karo</p>
 <label>ID</label><input id="lgId" type="text" autocapitalize="none" autocomplete="username"><label style="margin-top:8px">Password</label><input id="lgPw" type="password" autocomplete="current-password">
@@ -401,6 +424,8 @@ nav.tabs button.on{background:#e6f3f0;border-color:#cfe6e1;color:#0f5a52;box-sha
 </section>
 </main>
 <main id="atMain" hidden>
+<div class="at-tabs"><button type="button" id="atTabD" class="on" onclick="AT.view('d')">Mark Today's Duty</button><button type="button" id="atTabR" onclick="AT.view('r')">Monthly Register (View)</button></div>
+<div id="atDuty">
 <div class="at-top">
  <div class="r"><span>Duty Date: <input type="date" id="atDate" onchange="AT.load()"></span><span>Marked: <b class="o" id="atMk">0/0</b></span><span>On Duty (Present): <b class="g" id="atOn">0</b></span></div>
  <div class="at-btns"><button type="button" class="at-all" onclick="AT.markAll()">Mark All Present</button><button type="button" class="at-save" id="atSaveBtn" onclick="AT.save()">Save Today's Duty</button></div>
@@ -421,6 +446,25 @@ nav.tabs button.on{background:#e6f3f0;border-color:#cfe6e1;color:#0f5a52;box-sha
  <button type="button" class="secondary" style="width:100%;margin-top:12px" onclick="AT.csv()">Download Attendance CSV (21 se 20)</button>
  <p class="note">Ye data sirf is phone me save hota hai (Sync me nahi jata). Kabhi kabhi CSV download karke rakh lein.</p>
 </details>
+</div>
+<div id="atReg" style="display:none">
+ <div class="rg-box">
+  <div class="r"><b>Monthly Register</b><input type="month" id="atRPer" onchange="AT.regRender()"></div>
+  <div class="rg-pill" id="atRLbl"></div>
+ </div>
+ <div class="rg-cards">
+  <div class="rg-card"><small>SITE STAFF</small><b id="rgStaff">0</b></div>
+  <div class="rg-card p"><small>PRESENT / ED (P / ED)</small><b id="rgP">0</b><em id="rgED">/ 0 ED</em></div>
+  <div class="rg-card h"><small>GOVT HOLIDAYS (HD)</small><b id="rgHD">0</b></div>
+  <div class="rg-card a"><small>ABSENT / LEAVE (A / L)</small><b id="rgA">0</b><em id="rgL">/ 0</em></div>
+ </div>
+ <div class="rg-lg"><b style="color:#1c8f5a">P</b> = Present &nbsp;·&nbsp; <b style="color:#0f8f8a">ED</b> = Extra Duty (+1 CPL) &nbsp;·&nbsp; <b style="color:#c0262d">A</b> = Absent &nbsp;·&nbsp; <b style="color:#a86400">HD</b> = Holiday (Govt) &nbsp;·&nbsp; <b style="color:#1a78b8">CL/ML/AL/CPL</b> = Leave Types &nbsp;·&nbsp; <b style="color:#5d6d73">OFF</b> = Off/Rest</div>
+ <div class="rg-w"><table class="rg-t" id="atRTable"></table></div>
+ <div class="rg-lg" style="margin:14px 2px 6px"><b style="color:var(--ink)">Duty Summary</b> (is period me kisne kitni duty ki)</div>
+ <div class="rg-w"><table class="rg-t rg-sum" id="atRSum"></table></div>
+ <p class="note" style="margin-top:6px">DUTY = Present (P) + Extra Duty (ED) ke din.</p>
+ <p class="note">Ye sirf dekhne ke liye hai. Badlav "Mark Today's Duty" me karein (tarikh chun kar Save karein).</p>
+</div>
 </main>
 <main id="moMain" hidden>
 <div class="section">
@@ -635,7 +679,7 @@ nav.tabs button.on{background:#e6f3f0;border-color:#cfe6e1;color:#0f5a52;box-sha
 <div class="grid" style="margin-top:8px"><div><label>Password (6+)</label><input id="auP" type="text"></div><div><label>Role</label><select id="auR"><option value="operator">Operator</option><option value="manager">Manager (sab dekhe)</option></select></div></div>
 <label style="margin-top:8px">Kaun se engines (operator ke liye)</label><div id="adNewEng"></div><button class="primary" style="width:100%;margin-top:10px" onclick="adCreate()">User banao</button><p class="note" id="auMsg"></p></div>
 </main>
-<script>const APP_VERSION='2026.12.03.4'; // Har update par ye badlo (jaise 2026.11.10.1) taake sab phones auto update ho jayen</script>
+<script>const APP_VERSION='2026.12.03.6'; // Har update par ye badlo (jaise 2026.11.10.1) taake sab phones auto update ho jayen</script>
 <script>
 const FB_URL='https://dgm-fleet-default-rtdb.firebaseio.com',FB_KEY='AIzaSyDwuLu6B-eIFsusBZ-yWrJFCJUx58VkiLg';
 const NOLOGIN=false; // login/admin system ON hai. Band karne ke liye false ki jagah true likho
@@ -937,7 +981,7 @@ function perChange(){$('atPerLbl').textContent=perLbl(per())}
 let cur={},editId=null;
 const dt=()=>$('atDate').value||today();
 function cpl(id){let ed=0,tk=0;Object.keys(duty).forEach(k=>{const e=duty[k]&&duty[k][id];if(!e)return;if(e.s==='ED')ed++;if(e.s==='L'&&e.lt==='CPL')tk++});return{ed,av:ed-tk}}
-function load(){if(!$('atDate').value)$('atDate').value=today();cur=JSON.parse(JSON.stringify(duty[dt()]||{}));Object.keys(cur).forEach(k=>{if(cur[k].lt)cur[k].lt=nl(cur[k].lt)});$('atPer').value=perOf(dt());perChange();$('atSaveBtn').textContent="Save Today's Duty";render()}
+function load(){if(!$('atDate').value)$('atDate').value=today();cur=JSON.parse(JSON.stringify(duty[dt()]||{}));Object.keys(cur).forEach(k=>{if(cur[k].lt)cur[k].lt=nl(cur[k].lt)});$('atPer').value=perOf(dt());perChange();$('atSaveBtn').textContent="Save Today's Duty";render();if($('atReg').style.display!=='none')regRender()}
 function render(){const sd=duty[dt()]||{};let mk=0,on=0;
  const h=staff.map((x,i)=>{const c=cur[x.id]||{},s=c.s;if(s)mk++;if(s==='P'||s==='ED')on++;const sv0=sd[x.id]&&sd[x.id].s;
   let lv='';if(s==='L'){const q=cpl(x.id);lv='<div class="at-lv"><label>Leave Type:</label><select onchange="AT.lt(\''+x.id+'\',this.value)">'+LT.map(l=>'<option value="'+l[0]+'"'+((c.lt||'CPL')===l[0]?' selected':'')+'>'+l[1]+'</option>').join('')+'</select></div>'+((c.lt||'CPL')==='CPL'?'<span class="at-cp'+(q.av<0?' neg':'')+'">CPL Available: '+q.av+' (ED: '+q.ed+')</span>':'')}
@@ -959,6 +1003,22 @@ function addStaff(){const n=$('atName').value.trim();if(!n){alert('Name likhein'
 function editStaff(id){const x=staff.find(a=>a.id===id);if(!x)return;editId=id;$('atName').value=x.name;$('atEid').value=x.eid||'';$('atRole').value=x.role||'';$('atUnit').value=x.unit||'';$('atAddBtn').textContent='Update Staff';$('atCanBtn').style.display='block';window.scrollTo(0,document.body.scrollHeight)}
 function cancelEdit(){editId=null;['atName','atEid','atRole','atUnit'].forEach(i=>$(i).value='');$('atAddBtn').textContent='+ Add Staff';$('atCanBtn').style.display='none'}
 function delStaff(id){const x=staff.find(a=>a.id===id);if(!x||!confirm(x.name+' ko delete karna hai?'))return;staff=staff.filter(a=>a.id!==id);delete cur[id];sv();render()}
+function view(v){$('atDuty').style.display=v==='r'?'none':'';$('atReg').style.display=v==='r'?'':'none';$('atTabD').className=v==='r'?'':'on';$('atTabR').className=v==='r'?'on':'';
+ if(v==='r'){if(!$('atRPer').value)$('atRPer').value=perOf(dt());regRender()}else render()}
+function regRender(){const ym=$('atRPer').value||perOf(dt()),ds=perDays(ym),tdy=today(),C={P:0,ED:0,A:0,L:0,HD:0};
+ const f=x=>+x.slice(8,10)+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+x.slice(5,7)-1]+' '+x.slice(0,4);
+ $('atRLbl').textContent=f(ds[0])+' - '+f(ds[ds.length-1]);
+ const head='<tr><th class="rg-n">STAFF &amp; ENGINE ID</th>'+ds.map(d=>'<th class="'+(d===tdy?'tdy':'')+'">'+d.slice(8,10)+'</th>').join('')+'<th>P</th><th>L</th><th>A</th></tr>';
+ const sm=[];const body=staff.map(x=>{const t={P:0,L:0,A:0,E:0,H:0};
+  const cells=ds.map(d=>{const e=duty[d],c=e&&e[x.id];if(!c)return '<td><span class="rg-c e">&ndash;</span></td>';
+   if(C[c.s]!==undefined)C[c.s]++;if(c.s==='P'||c.s==='ED')t.P++;if(c.s==='ED')t.E++;if(c.s==='HD')t.H++;if(c.s==='L')t.L++;if(c.s==='A')t.A++;
+   const k=c.s==='L'?'L':c.s,tx=c.s==='L'?code(c).replace('/',''):c.s;
+   return '<td><span class="rg-c '+k+'" title="'+esc(c.r||'')+'">'+esc(tx)+'</span></td>'}).join('');
+  sm.push('<tr><td class="rg-n"><b>'+esc(x.name)+'</b><small>'+esc(x.role||'')+(x.unit?' &middot; '+esc(x.unit):'')+'</small></td><td class="sn ed">'+t.E+'</td><td class="sn a">'+t.A+'</td><td class="sn hd">'+t.H+'</td><td class="sn l">'+t.L+'</td><td class="sn d">'+t.P.toFixed(1)+'</td></tr>');
+  return '<tr><td class="rg-n"><b>'+esc(x.name)+'</b><small>'+esc(x.role||'')+(x.unit?' · '+esc(x.unit):'')+'</small></td>'+cells+'<td class="rg-s p">'+t.P+'</td><td class="rg-s l">'+t.L+'</td><td class="rg-s a">'+t.A+'</td></tr>'}).join('');
+ $('atRSum').innerHTML='<tr><th class="rg-n">STAFF &amp; ENGINE ID</th><th style="color:#0f8f8a">ED</th><th style="color:#c0262d">A</th><th style="color:#a86400">HD</th><th style="color:#1a78b8">L</th><th style="color:var(--ink)">DUTY</th></tr>'+(sm.join('')||'<tr><td class="rg-n" colspan="6">Abhi koi staff nahi.</td></tr>');
+ $('atRTable').innerHTML=head+(body||'<tr><td class="rg-n" colspan="'+(ds.length+4)+'">Abhi koi staff nahi.</td></tr>');
+ $('rgStaff').textContent=staff.length;$('rgP').textContent=C.P;$('rgED').textContent='/ '+C.ED+' ED';$('rgHD').textContent=C.HD;$('rgA').textContent=C.A;$('rgL').textContent='/ '+C.L}
 function csv(){const ym=per(),ds=perDays(ym);
  const rows=[['Name','ID','Designation','Unit'].concat(ds.map(d=>d.slice(8,10)+'-'+MON[+d.slice(5,7)-1]),['P','A','HD','L','OFF','ED','CPL Available'])];
  staff.forEach(x=>{const cnt={P:0,A:0,HD:0,L:0,OFF:0,ED:0};const days=ds.map(d=>{const e=duty[d];const c=e&&e[x.id];if(!c)return '';cnt[c.s]++;return code(c)});
@@ -974,7 +1034,7 @@ function company(){if(!staff.length){alert('Pehle staff add karein');return}
   rows:staff.slice(0,8).map(x=>({n:x.name,e:x.eid,r:x.role,bal:cpl(x.id).av,c:ds.map(d=>{const e=duty[d],c=e&&e[x.id];return c?code(c):''})}))};
  const name='Attendance_'+ym+'.xlsx';
  try{if(!isApp()){dl(name,attXlsx(D))}else dgrSheet(D,name)}catch(e){alert('File nahi bani: '+e)}}
-return{load,render,set,rm,lt,markAll,save,addStaff,editStaff,cancelEdit,delStaff,csv,company,perChange};
+return{load,render,set,rm,lt,markAll,save,addStaff,editStaff,cancelEdit,delStaff,csv,company,perChange,view,regRender};
 })();
 var MT=(()=>{
 const KEY=K('dprMaint');
